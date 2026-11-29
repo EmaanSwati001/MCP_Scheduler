@@ -61,20 +61,16 @@ RESULTS_DIR = ROOT / "results"
 RESULTS_DIR.mkdir(exist_ok=True)
 
 TRACES = {
+    "Venus":     str(DATA_DIR / "venus.csv"),
+    "Philly":    str(DATA_DIR / "philly.csv"),
     "Synthetic": None,
-    "Venus":  str(DATA_DIR / "venus.csv"),
-    "Philly": str(DATA_DIR / "philly.csv"),
-    "Earth":  str(DATA_DIR / "earth.csv"),
-    "Saturn": str(DATA_DIR / "saturn.csv"),
-    "Uranus": str(DATA_DIR / "uranus.csv"),
 }
 TOPOLOGIES = {
     "Venus 15-cluster (homogeneous 8-GPU)": str(CONFIG_DIR / "venus15.json"),
-    "Venus 15-cluster (mixed 4+8-GPU, N2)": str(CONFIG_DIR / "venus15_mixed.json"),
-    "Paper 8×16 (8-GPU)":                  str(CONFIG_DIR / "paper_8x16.json"),
-    "Toy":                                  str(CONFIG_DIR / "toy.json"),
+    "Venus 15-cluster (mixed 4+8-GPU)":     str(CONFIG_DIR / "venus15_mixed.json"),
+    "Paper 8×16 (8-GPU)":                   str(CONFIG_DIR / "paper_8x16.json"),
 }
-SCHEDULER_NAMES = sorted(REGISTRY.keys())
+SCHEDULER_NAMES = ["mcg", "mcg_fair", "mcg_fc", "fgd", "consolidate", "fcfs"]
 
 GPU_COLORS = {
     "free":     "#2ecc71",   # green

@@ -39,11 +39,9 @@ def test_catalog_metadata_contains_traces_topos_and_schedulers():
     trace_ids = {t["id"] for t in m["traces"]}
     topo_ids = {t["id"] for t in m["topologies"]}
     sched_ids = {s["id"] for s in m["schedulers"]}
-    assert "venus" in trace_ids
-    assert "synthetic" in trace_ids
-    assert "venus15" in topo_ids
-    assert "venus15_mixed" in topo_ids
-    assert {"mcg", "mcg_fair", "mcg_fc", "fcfs", "fgd"} <= sched_ids
+    assert trace_ids == {"venus", "philly", "synthetic"}
+    assert topo_ids == {"venus15", "venus15_mixed", "paper_8x16"}
+    assert sched_ids == {"mcg", "mcg_fair", "mcg_fc", "fgd", "consolidate", "fcfs"}
 
 
 def test_simulation_session_step_and_decision_inspector():

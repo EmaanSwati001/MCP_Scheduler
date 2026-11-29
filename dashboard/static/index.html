@@ -64,9 +64,8 @@
               <select id="live-scenario" class="sel min-w-[205px]" onchange="onScenarioChange(true)">
                 <option value="venus_peak">Venus Peak Contention</option>
                 <option value="burst_800">800-Job Burst Test</option>
-                <option value="fairness_n1">Fairness Drain Reserve (N1)</option>
-                <option value="mixed_n2">Mixed 4+8-GPU Cluster (N2)</option>
-                <option value="philly_std">Philly Trace (Microsoft)</option>
+                <option value="fairness_n1">Fairness Drain Reserve</option>
+                <option value="mixed_n2">Mixed 4+8-GPU Cluster</option>
               </select>
             </div>
             <div class="flex items-center gap-2">
@@ -310,12 +309,11 @@
           <div class="flex items-center justify-between border-b border-[#d5cfc2] pb-2.5">
             <div>
               <div class="text-sm font-bold text-[#1d1b18]">Full-Trace Benchmarks (6,941 Venus Jobs)</div>
-              <p class="text-xs text-[#5c574e] mt-0.5">Verified results from E4 (Fairness), E5 (Mixed 4+8G), and E7 (Normalization).</p>
+              <p class="text-xs text-[#5c574e] mt-0.5">Verified results for Mixed 4+8-GPU (E5) and Fairness Drain Reserve (E4).</p>
             </div>
-            <div class="flex gap-1">
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e5')">E5 Mixed</button>
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e4')">E4 Fairness</button>
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e7')">E7 Scale</button>
+            <div class="flex gap-1.5">
+              <button class="btn text-xs !py-1" onclick="showSavedStudy('e5')">Mixed 4+8G (E5)</button>
+              <button class="btn text-xs !py-1" onclick="showSavedStudy('e4')">Fairness (E4)</button>
             </div>
           </div>
           <div class="h-[220px]"><canvas id="saved-study-chart"></canvas></div>
