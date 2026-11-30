@@ -58,20 +58,23 @@
       <!-- SLIM CONTROL BAR -->
       <div class="card px-3.5 py-2.5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#847d72]">Scenario</span>
-              <select id="live-scenario" class="sel min-w-[205px]" onchange="onScenarioChange(true)">
+              <select id="live-scenario" class="sel min-w-[185px]" onchange="onScenarioChange(true)">
                 <option value="venus_peak">Venus Peak Contention</option>
                 <option value="burst_800">800-Job Burst Test</option>
-                <option value="fairness_n1">Fairness Drain Reserve (N1)</option>
-                <option value="mixed_n2">Mixed 4+8-GPU Cluster (N2)</option>
-                <option value="philly_std">Philly Trace (Microsoft)</option>
+                <option value="fairness_n1">Fairness Drain Reserve</option>
+                <option value="mixed_n2">Mixed 4+8-GPU Cluster</option>
               </select>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#847d72]">Policy</span>
-              <select id="live-sched" class="sel min-w-[185px]" onchange="onPolicyChange()"></select>
+              <select id="live-sched" class="sel min-w-[195px]" onchange="onPolicyChange()"></select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#847d72]">Topology</span>
+              <select id="live-topo" class="sel min-w-[195px]" onchange="onTopologyChange()"></select>
             </div>
             <button class="btn text-xs !py-1.5" onclick="toggleAdvancedDrawer()">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Options
@@ -93,10 +96,6 @@
 
         <!-- Optional Settings Popover -->
         <div id="advanced-drawer" class="hidden mt-3 pt-3 border-t border-[#d5cfc2] flex flex-wrap items-end gap-3">
-          <div>
-            <label class="field-lbl">Topology</label>
-            <select id="live-topo" class="sel w-52" onchange="initSimulation()"></select>
-          </div>
           <div>
             <label class="field-lbl">Trace</label>
             <select id="live-trace" class="sel w-36"></select>
@@ -307,15 +306,15 @@
         </div>
 
         <div class="lg:col-span-6 card p-4 space-y-3.5">
-          <div class="flex items-center justify-between border-b border-[#d5cfc2] pb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d5cfc2] pb-2.5">
             <div>
               <div class="text-sm font-bold text-[#1d1b18]">Full-Trace Benchmarks (6,941 Venus Jobs)</div>
-              <p class="text-xs text-[#5c574e] mt-0.5">Verified results from E4 (Fairness), E5 (Mixed 4+8G), and E7 (Normalization).</p>
+              <p class="text-xs text-[#5c574e] mt-0.5">Verified results for E5 (Mixed 4+8G), E4 (Fairness), and E7 (Score Normalization).</p>
             </div>
-            <div class="flex gap-1">
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e5')">E5 Mixed</button>
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e4')">E4 Fairness</button>
-              <button class="btn text-xs !py-1" onclick="showSavedStudy('e7')">E7 Scale</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button class="btn btn-primary text-xs !py-1 !px-2.5 whitespace-nowrap study-btn" data-study="e5" onclick="showSavedStudy('e5')">E5 Mixed</button>
+              <button class="btn text-xs !py-1 !px-2.5 whitespace-nowrap study-btn" data-study="e4" onclick="showSavedStudy('e4')">E4 Fairness</button>
+              <button class="btn text-xs !py-1 !px-2.5 whitespace-nowrap study-btn" data-study="e7" onclick="showSavedStudy('e7')">E7 Score Scale</button>
             </div>
           </div>
           <div class="h-[220px]"><canvas id="saved-study-chart"></canvas></div>
