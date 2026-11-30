@@ -5,6 +5,7 @@ const SESSION_ID = "sim_" + Math.random().toString(36).slice(2, 10);
 let META = { traces: [], topologies: [], schedulers: [] };
 let SNAPSHOT = null;
 let FRAME_BUFFER = [];
+let SIM_GEN = 0;
 let IS_FETCHING_BATCH = false;
 let IS_PLAYING = false;
 let LAST_STEP_AT = 0;
@@ -190,10 +191,25 @@ async function onScenarioChange(autoPlayAfter = false) {
 
 async function onPolicyChange() {
   renderPolicyParams();
+  const sched = document.getElementById("live-sched").value;
+  if (sched === "mcg_fc") {
+    document.getElementById("live-topo").value = "venus15_mixed";
+    document.getElementById("live-scenario").value = "mixed_n2";
+  } else if (sched === "mcg_fair") {
+    document.getElementById("live-scenario").value = "fairness_n1";
+  }
+  const sc = document.getElementById("live-scenario").value;
+  const seekMode = sc === "burst_800" ? "none" : (sched === "mcg_fair" ? "reserve" : "peak");
+  await initSimulation(false, seekMode);
+  startPlay();
+}
+
+async function onTopologyChange() {
   const sc = document.getElementById("live-scenario").value;
   const sched = document.getElementById("live-sched").value;
   const seekMode = sc === "burst_800" ? "none" : (sched === "mcg_fair" ? "reserve" : "peak");
   await initSimulation(false, seekMode);
+  startPlay();
 }
 
 function setStatus(state, text) {
@@ -207,6 +223,8 @@ function setStatus(state, text) {
 
 async function initSimulation(keepTune = false, seekOverride = null) {
   stopPlay();
+  SIM_GEN++;
+  const myGen = SIM_GEN;
   FRAME_BUFFER = [];
   PARTICLES.length = 0;
   RIPPLES.length = 0;
@@ -216,7 +234,7 @@ async function initSimulation(keepTune = false, seekOverride = null) {
     keepTune ? "none" : (sc === "burst_800" ? "none" : (sc === "fairness_n1" ? "reserve" : "peak"))
   );
 
-  SNAPSHOT = await apiPost("/api/sim/init", {
+  const nextSnap = await apiPost("/api/sim/init", {
     session_id: SESSION_ID,
     trace_id: document.getElementById("live-trace").value,
     topo_id: document.getElementById("live-topo").value,
@@ -228,6 +246,8 @@ async function initSimulation(keepTune = false, seekOverride = null) {
     params: readParams(),
     seek_mode: seekMode,
   });
+  if (myGen !== SIM_GEN) return;
+  SNAPSHOT = nextSnap;
 
   PREV_NOW = SNAPSHOT.now;
   DISPLAY_NOW = SNAPSHOT.now;
@@ -294,10 +314,11 @@ function stopPlay() {
 async function prefetchBatch() {
   if (!IS_PLAYING || IS_FETCHING_BATCH || (SNAPSHOT && SNAPSHOT.done)) return;
   if (FRAME_BUFFER.length >= 10) return;
+  const myGen = SIM_GEN;
   IS_FETCHING_BATCH = true;
   try {
     const res = await apiPost("/api/sim/step_batch", { session_id: SESSION_ID, count: 16 });
-    if (res.frames && res.frames.length) {
+    if (myGen === SIM_GEN && res.frames && res.frames.length) {
       FRAME_BUFFER.push(...res.frames);
     }
   } catch (e) {
@@ -823,6 +844,9 @@ async function loadSavedResearch() {
 
 function showSavedStudy(kind) {
   if (!SAVED_RESEARCH) return;
+  document.querySelectorAll(".study-btn").forEach(b => {
+    b.classList.toggle("btn-primary", b.dataset.study === kind);
+  });
   if (CHARTS.saved) { CHARTS.saved.destroy(); CHARTS.saved = null; }
   const chartEl = document.getElementById("saved-study-chart");
   const tblEl = document.getElementById("saved-study-table");
